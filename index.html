@@ -129,6 +129,45 @@ select option{background:#16181f;color:#eee}
 .empty{text-align:center;padding:38px 14px;color:var(--muted);border:1px dashed var(--line);border-radius:16px;font-weight:500}
 .empty i{display:block;margin-bottom:12px;font-size:1.7rem;color:var(--violet)}
 
+/* ---------- three-dot menu ---------- */
+.menu-wrap{position:relative}
+.menu{position:absolute;right:0;top:calc(100% + 8px);min-width:200px;padding:6px;border-radius:16px;background:#0b0f20;border:1px solid var(--line);box-shadow:0 24px 48px -12px rgba(0,0,0,.9);z-index:40}
+.menu[hidden]{display:none}
+.menu button{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;border:0;border-radius:11px;background:transparent;color:var(--text);font-size:.95rem;font-weight:600;cursor:pointer;text-align:left}
+.menu button:hover{background:rgba(255,255,255,.06)}
+.menu button i{width:18px;text-align:center;color:var(--cyan)}
+.menu button.danger i{color:var(--bad)}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(2,3,10,.74)}
+.modal[hidden]{display:none}
+.sheet{width:100%;max-width:640px;max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:26px 26px 0 0;padding:20px 18px 30px}
+@media(min-width:640px){.modal{align-items:center}.sheet{border:1px solid var(--line);border-radius:26px}}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.sheet-h h3{font-size:1.2rem;font-weight:700}
+.sheet .sub{color:var(--muted);font-size:.88rem;margin:0 0 18px}
+.keybox{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.keybox code{flex:1;min-width:0;padding:12px 14px;min-height:48px;display:flex;align-items:center;border-radius:14px;background:var(--field);border:1px solid var(--line);font-family:var(--mono);font-size:.82rem;color:#bff7ff;word-break:break-all}
+.btns{display:grid;gap:10px;margin-bottom:14px}
+.warn-box{display:none;margin-bottom:14px;padding:12px 14px;border-radius:14px;background:rgba(255,92,138,.08);border:1px solid rgba(255,92,138,.3);color:#ffb3c7;font-size:.82rem}
+.note{color:var(--muted);font-size:.8rem;margin:0 0 16px}
+
+/* docs */
+.doc h4{font-size:1.02rem;font-weight:700;margin:22px 0 8px;display:flex;align-items:center;gap:8px}
+.doc h4:first-child{margin-top:4px}
+.doc p,.doc li{color:#c3c9e8;font-size:.88rem;margin-bottom:8px}
+.doc ul{padding-left:20px;margin-bottom:8px}
+.doc code.i{font-family:var(--mono);font-size:.8rem;color:#bff7ff;background:rgba(13,229,255,.08);padding:1px 6px;border-radius:6px}
+.mth{display:inline-block;padding:2px 9px;border-radius:8px;font-size:.7rem;font-weight:700;letter-spacing:.4px;background:rgba(45,255,176,.14);color:var(--ok)}
+.mth.post{background:rgba(255,10,108,.16);color:#ff7aa8}
+.code{position:relative;margin:8px 0 12px}
+.code pre{margin:0;padding:12px 14px;background:var(--field);border:1px solid var(--line);border-radius:14px;overflow-x:auto;font-family:var(--mono);font-size:.76rem;line-height:1.6;color:#d6dcff;white-space:pre}
+.code .cp{position:absolute;top:6px;right:6px;width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:#0b0f20;color:var(--cyan);cursor:pointer;font-size:.75rem}
+.tbl{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:.82rem}
+.tbl th,.tbl td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line-soft);color:#c3c9e8;vertical-align:top}
+.tbl th{color:var(--muted);font-weight:600;font-size:.72rem;letter-spacing:.6px;text-transform:uppercase}
+.tbl td:first-child{font-family:var(--mono);color:#bff7ff;white-space:nowrap}
+
 /* ---------- toast ---------- */
 #toast{position:fixed;top:14px;left:14px;right:14px;max-width:380px;margin-left:auto;z-index:99;pointer-events:none}
 .t{padding:13px 16px;margin-bottom:8px;border-radius:14px;background:#0b0f20;border:1px solid var(--line);border-left:4px solid var(--ok);box-shadow:0 16px 36px rgba(0,0,0,.55);font-size:.9rem;font-weight:500}
@@ -163,7 +202,14 @@ select option{background:#16181f;color:#eee}
     <div class="brand"><i class="fas fa-store"></i><span class="grad-text">AHAD SENSI · <span id="who"></span></span></div>
     <div class="top-r">
       <span class="chip"><i class="fas fa-coins"></i><span id="credits">0</span></span>
-      <button class="btn btn-g ic" onclick="logout()" title="Log out" aria-label="Log out"><i class="fas fa-right-from-bracket"></i></button>
+      <div class="menu-wrap">
+        <button class="btn btn-g ic" id="menuBtn" title="Menu" aria-label="Menu" aria-haspopup="true"><i class="fas fa-ellipsis-vertical"></i></button>
+        <div class="menu" id="menu" hidden>
+          <button onclick="openModal('mApi')"><i class="fas fa-key"></i> API Key</button>
+          <button onclick="openModal('mDocs')"><i class="fas fa-book"></i> API Docs</button>
+          <button class="danger" onclick="logout()"><i class="fas fa-right-from-bracket"></i> Logout</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -214,6 +260,41 @@ select option{background:#16181f;color:#eee}
   </section>
 </main>
 </div>
+<!-- ================= API KEY MODAL ================= -->
+<div class="modal" id="mApi" hidden onclick="if(event.target===this)closeModals()">
+  <div class="sheet" role="dialog" aria-label="API Key">
+    <div class="sheet-h"><h3>API Key</h3><button class="btn btn-g ic" onclick="closeModals()" aria-label="Close"><i class="fas fa-xmark"></i></button></div>
+    <p class="sub">Telegram bot ba website theke pass (key) ready korar jonno. Panel-er moto-i credit kate: protita key-te 0.25 × din.</p>
+    <div class="warn-box" id="apiWarn"><i class="fas fa-triangle-exclamation"></i> API server ekhono chalu hoy ni. Admin hole <code>index.html</code>-er <b>API_BASE</b> e <code>worker.js</code> deploy korar address boshao.</div>
+    <label>Your API key</label>
+    <div class="keybox">
+      <code id="apiKeyShown">No API key yet</code>
+      <button class="btn btn-g ic" id="apiEye" onclick="toggleKey()" aria-label="Show or hide key"><i class="fas fa-eye"></i></button>
+      <button class="btn btn-s ic" id="apiCopy" onclick="copyText(fullKey())" aria-label="Copy key"><i class="fas fa-copy"></i></button>
+    </div>
+    <div class="btns">
+      <button class="btn btn-b" id="apiGen" onclick="genApiKey()"><i class="fas fa-key"></i> Generate API key</button>
+      <button class="btn btn-g" id="apiDel" onclick="delApiKey()" style="display:none"><i class="fas fa-trash"></i> Delete key</button>
+    </div>
+    <p class="note">Key-ta gopon rakho, kare dio na. Notun key banale purano key sathe sathe bondho hoye jabe.</p>
+    <label>API base URL</label>
+    <div class="keybox">
+      <code id="apiBaseShown"></code>
+      <button class="btn btn-s ic" onclick="copyText(API_BASE)" aria-label="Copy URL"><i class="fas fa-copy"></i></button>
+    </div>
+    <button class="btn btn-s btn-b" onclick="openModal('mDocs')"><i class="fas fa-book"></i> Open API docs</button>
+  </div>
+</div>
+
+<!-- ================= API DOCS MODAL ================= -->
+<div class="modal" id="mDocs" hidden onclick="if(event.target===this)closeModals()">
+  <div class="sheet" role="dialog" aria-label="API Docs">
+    <div class="sheet-h"><h3>API Docs</h3><button class="btn btn-g ic" onclick="closeModals()" aria-label="Close"><i class="fas fa-xmark"></i></button></div>
+    <p class="sub">Version 1 · JSON · HTTPS</p>
+    <div class="doc" id="docBody"></div>
+  </div>
+</div>
+
 <div id="toast"></div>
 
 <script type="module">
@@ -262,14 +343,14 @@ function start(){
   offR=onValue(ref(db,`resellers/${me}`),snap=>{
     const r=snap.val(),sv=store.get();
     if(!r||r.status!=='active'||(sv&&r.password!==sv.pass)) return window.logout('Account disabled or password changed. Please log in again.');
-    info=r;$('credits').textContent=$('stCredits').textContent=fmt(r.credits);
+    info=r;$('credits').textContent=$('stCredits').textContent=fmt(r.credits);renderApi();
   });
   offU=onValue(query(ref(db,'userinfo'),orderByChild('reseller'),equalTo(me)),snap=>{
     myUsers={};snap.forEach(ch=>{myUsers[ch.key]=ch.val();});renderUsers();
   });
 }
 window.logout=msg=>{
-  offR&&offR();offU&&offU();me=null;info={};myUsers={};store.set(null);
+  offR&&offR();offU&&offU();me=null;info={};myUsers={};store.set(null);closeModals();
   $('appView').style.display='none';$('loginView').style.display='block';$('lp').value='';$('loginErr').textContent=typeof msg==='string'?msg:'';
 };
 $('loginForm').addEventListener('submit',e=>{e.preventDefault();$('loginErr').textContent='';login($('lu').value.trim(),$('lp').value.trim())});
@@ -287,6 +368,169 @@ window.renderUsers=()=>{
 const RATE=0.25, DAYS=[1,2,3,7,10,15,30];
 function costFor(qty,days){ return Number((qty*days*RATE).toFixed(4)); }
 document.querySelectorAll('#duration option').forEach(opt=>{const d=Number(opt.value);opt.textContent=`${d} ${d===1?'Day':'Days'} — ${fmt(d*RATE)} Credits`;});
+
+/* ---------- menu + modals ---------- */
+$('menuBtn').addEventListener('click',e=>{e.stopPropagation();$('menu').hidden=!$('menu').hidden});
+document.addEventListener('click',()=>{$('menu').hidden=true});
+window.openModal=id=>{$('menu').hidden=true;closeModals();if(id==='mDocs')buildDocs();$(id).hidden=false;document.body.style.overflow='hidden'};
+window.closeModals=()=>{document.querySelectorAll('.modal').forEach(m=>m.hidden=true);document.body.style.overflow=''};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModals()});
+
+/* ---------- API access ---------- */
+const API_BASE='https://resapi.abdulahad121213131414.workers.dev';   // <- worker.js (Cloudflare) deploy korar por pawa address (https://...), sheshe / debe na. Sob reseller ekii address use korbe.
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let showKey=false,confirmUntil=0;
+window.fullKey=()=>info.apiKey?`${me}.${info.apiKey}`:'';
+window.API_BASE=API_BASE;
+function renderApi(){
+  if(!me)return;
+  const k=fullKey();
+  $('apiKeyShown').textContent=!k?'No API key yet':showKey?k:k.slice(0,me.length+5)+'••••••••••••••••';
+  $('apiGen').innerHTML=k?'<i class="fas fa-rotate"></i> Regenerate key':'<i class="fas fa-key"></i> Generate API key';
+  $('apiDel').style.display=k?'':'none';
+  $('apiCopy').disabled=$('apiEye').disabled=!k;
+  $('apiEye').firstElementChild.className=showKey?'fas fa-eye-slash':'fas fa-eye';
+  $('apiBaseShown').textContent=API_BASE;
+  $('apiWarn').style.display=API_BASE.includes('YOUR-API-SERVER')?'block':'none';
+}
+window.toggleKey=()=>{showKey=!showKey;renderApi()};
+window.genApiKey=async()=>{
+  if(info.apiKey&&Date.now()>confirmUntil){confirmUntil=Date.now()+4000;$('apiGen').textContent='Tap again: old key bondho hobe';setTimeout(renderApi,4000);return}
+  confirmUntil=0;
+  const secret=[...crypto.getRandomValues(new Uint8Array(20))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  try{showKey=true;await update(ref(db,`resellers/${me}`),{apiKey:secret});renderApi();toast('New API key created')}
+  catch(e){toast('Could not save the key. Try again.','err')}
+};
+window.delApiKey=async()=>{
+  if(Date.now()>confirmUntil){confirmUntil=Date.now()+4000;$('apiDel').textContent='Tap again to delete';setTimeout(()=>{$('apiDel').innerHTML='<i class="fas fa-trash"></i> Delete key'},4000);return}
+  confirmUntil=0;
+  try{await update(ref(db,`resellers/${me}`),{apiKey:null});showKey=false;toast('API key deleted');$('apiDel').innerHTML='<i class="fas fa-trash"></i> Delete key'}
+  catch(e){toast('Could not delete the key.','err')}
+};
+
+/* ---------- API docs ---------- */
+const J=o=>JSON.stringify(o,null,2).replace(/\[\s*((?:"[^"]*"|[\d.]+)(?:,\s*(?:"[^"]*"|[\d.]+))*)\s*\]/g,(m,a)=>'['+a.replace(/\s+/g,' ')+']');
+const codeBox=s=>`<div class="code"><button class="cp" onclick="copyText(this.nextElementSibling.textContent)" aria-label="Copy"><i class="fas fa-copy"></i></button><pre>${esc(s)}</pre></div>`;
+function buildDocs(){
+  const B=API_BASE,K='YOUR_API_KEY';
+  const price=DAYS.map(d=>`<tr><td>${d} ${d===1?'Day':'Days'}</td><td>${fmt(d*RATE)} credit / key</td></tr>`).join('');
+  const sGen=[
+    'curl -X POST '+B+'/api/v1/generate -H "X-API-Key: '+K+'" -H "Content-Type: application/json" -d \'{"days": 7, "quantity": 1}\'',
+    '',
+    '# GET diyeo cholbe',
+    'curl "'+B+'/api/v1/generate?api_key='+K+'&days=7&quantity=1"'
+  ].join('\n');
+  const rGen=J({ok:true,quantity:2,days:7,validity:'7 days',cost:3.5,balance:12.25,keys:['362230991','552283640'],created:'27-11-2026 07:33'});
+  const rBal=J({ok:true,reseller:'ahadvai',credits:12.25,total_generated:41,rate_per_day:0.25,allowed_days:[1,2,3,7,10,15,30]});
+  const rAcc=J({ok:true,total:41,limit:2,offset:0,accounts:[{key:'362230991',status:'active',validity:'7 days',started:false,created:'27-11-2026 07:33'}]});
+  const rErr=J({ok:false,code:'insufficient_credits',error:'Not enough credits.',need:22.5,have:3.5});
+  const sPy=[
+    'import requests',
+    '',
+    'API_BASE = "'+B+'"',
+    'API_KEY  = "'+K+'"',
+    '',
+    'def create_keys(days, quantity=1):',
+    '    r = requests.post(API_BASE + "/api/v1/generate",',
+    '                      headers={"X-API-Key": API_KEY},',
+    '                      json={"days": days, "quantity": quantity}, timeout=30)',
+    '    data = r.json()',
+    '    if not data.get("ok"):',
+    '        raise Exception(data.get("error", "API error"))',
+    '    return data   # data["keys"] = [...], data["balance"] = baki credit',
+    '',
+    '# pyTelegramBotAPI (telebot) example',
+    '@bot.message_handler(commands=["buy"])',
+    'def buy(m):',
+    '    try:',
+    '        res = create_keys(days=7, quantity=1)',
+    '        bot.reply_to(m, "✅ Your key: " + res["keys"][0] + " (7 days)")',
+    '    except Exception as e:',
+    '        bot.reply_to(m, "❌ " + str(e))',
+    '',
+    '# aiogram / async bot hole:',
+    '#   res = await asyncio.to_thread(create_keys, 7, 1)'
+  ].join('\n');
+  const sJs=[
+    '// Node.js (server-side)',
+    'const res = await fetch("'+B+'/api/v1/generate", {',
+    '  method: "POST",',
+    '  headers: { "X-API-Key": process.env.AS_API_KEY, "Content-Type": "application/json" },',
+    '  body: JSON.stringify({ days: 7, quantity: 1 })',
+    '});',
+    'const data = await res.json();',
+    'if (data.ok) console.log(data.keys);'
+  ].join('\n');
+  const sPhp=[
+    '<?php',
+    '$ch = curl_init("'+B+'/api/v1/generate");',
+    'curl_setopt_array($ch, [',
+    '  CURLOPT_POST => true,',
+    '  CURLOPT_RETURNTRANSFER => true,',
+    '  CURLOPT_HTTPHEADER => ["X-API-Key: '+K+'", "Content-Type: application/json"],',
+    '  CURLOPT_POSTFIELDS => json_encode(["days" => 7, "quantity" => 1]),',
+    ']);',
+    '$data = json_decode(curl_exec($ch), true);',
+    'if ($data["ok"]) { $keys = $data["keys"]; }'
+  ].join('\n');
+  const err=[['400','invalid_params','Quantity ba days thik nai.'],['401','invalid_api_key','API key nai ba vul.'],['402','insufficient_credits','Credit kom. Response-e need ar have thake.'],['403','reseller_disabled','Reseller account disabled.'],['404','not_found','Key / endpoint pawa jay ni.'],['429','rate_limited','Minute-e onek beshi request.'],['502','database_error','Database-e connect hoy ni, abar try koro.'],['503','out_of_keys','Notun unique key banano jay ni.']]
+    .map(r=>`<tr><td>${r[0]}</td><td><code class="i">${r[1]}</code></td><td>${r[2]}</td></tr>`).join('');
+  $('docBody').innerHTML=`
+    <h4><i class="fas fa-rocket grad-text"></i> Quick start</h4>
+    <ul>
+      <li>Panel-er ⋮ menu theke <b>API Key</b> e giye nijer key banao.</li>
+      <li>Bot / website theke niche-er Base URL-e <code class="i">/api/v1/generate</code> call koro, sathe nijer key.</li>
+      <li>Protita key-er credit tomar account theke kete jabe. Alada server lagbe na.</li>
+    </ul>
+    <p>Base URL</p>${codeBox(B)}
+
+    <h4><i class="fas fa-lock grad-text"></i> Authentication</h4>
+    <p>Protita request-e API key pathate hobe. Recommended: header.</p>
+    ${codeBox('X-API-Key: '+K+'\n# ba\nAuthorization: Bearer '+K+'\n# ba (kom nirapod) ?api_key='+K)}
+
+    <h4><i class="fas fa-coins grad-text"></i> Pricing</h4>
+    <p>Panel-er sathe ek-i. Cost = <code class="i">quantity × days × 0.25</code>. Credit generate-er somoy-i kete nei.</p>
+    <table class="tbl"><tr><th>days</th><th>cost</th></tr>${price}</table>
+
+    <h4><span class="mth post">POST</span><span class="mth">GET</span> /api/v1/generate</h4>
+    <p>Notun key (pass) banay.</p>
+    <table class="tbl"><tr><th>param</th><th>details</th></tr>
+      <tr><td>days</td><td>Required. ${DAYS.join(', ')}</td></tr>
+      <tr><td>quantity</td><td>Optional, default 1. Max ${500}.</td></tr>
+      <tr><td>format</td><td>Optional. <code class="i">text</code> dile shudhu key-gulo, ek line-e ekta.</td></tr>
+    </table>
+    ${codeBox(sGen)}<p>Response</p>${codeBox(rGen)}
+    <p>Key bananor por <b>first login theke</b> validity shuru hoy.</p>
+
+    <h4><span class="mth">GET</span> /api/v1/balance</h4>
+    <p>Baki credit dekho.</p>${codeBox('curl -H "X-API-Key: '+K+'" '+B+'/api/v1/balance')}${codeBox(rBal)}
+
+    <h4><span class="mth">GET</span> /api/v1/accounts</h4>
+    <p>Tomar banano key-er list (notun age). Param: <code class="i">limit</code> (max 500, default 50), <code class="i">offset</code>, <code class="i">status</code> (active / inactive).</p>
+    ${codeBox('curl -H "X-API-Key: '+K+'" "'+B+'/api/v1/accounts?limit=2"')}${codeBox(rAcc)}
+
+    <h4><span class="mth">GET</span> /api/v1/account/{key}</h4>
+    <p>Ekta key-er status, validity ar start hoyeche kina.</p>
+    ${codeBox('curl -H "X-API-Key: '+K+'" '+B+'/api/v1/account/362230991')}
+
+    <h4><i class="fas fa-triangle-exclamation grad-text"></i> Errors</h4>
+    <p>Fail hole <code class="i">ok:false</code> ar HTTP status ashe.</p>
+    ${codeBox(rErr)}
+    <table class="tbl"><tr><th>http</th><th>code</th><th>mane</th></tr>${err}</table>
+
+    <h4><i class="fab fa-telegram grad-text"></i> Telegram bot (Python)</h4>
+    ${codeBox(sPy)}
+
+    <h4><i class="fas fa-globe grad-text"></i> Website</h4>
+    ${codeBox(sJs)}${codeBox(sPhp)}
+
+    <h4><i class="fas fa-shield-halved grad-text"></i> Notes</h4>
+    <ul>
+      <li>API key <b>browser-er JavaScript-e</b> rekho na. Website-er server (PHP / Node) theke call koro.</li>
+      <li>Rate limit: minute-e 60 request.</li>
+      <li>Key banate fail hole credit auto ferot ashe.</li>
+    </ul>`;
+}
 
 /* ---------- key generation ---------- */
 function randBelow(n){
@@ -359,4 +603,4 @@ $('genForm').addEventListener('submit',async e=>{
 const sv=store.get();if(sv)login(sv.name,sv.pass,true);
 </script>
 </body>
-  </html>
+</html>
